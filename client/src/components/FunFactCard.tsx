@@ -1,14 +1,14 @@
 import { useEffect, useState } from "react";
+import { FUN_FACTS_URL } from "../lib/data";
 import type { FunFactType } from "../lib/definitions";
 
 const FunFactCard = () => {
-  const funFactsData = import.meta.env.VITE_API_FUNFACT_URL;
   const [funFacts, setFunFacts] = useState<FunFactType[] | null>(null);
   const [FactIndex, setFactIndex] = useState(0);
   const [popUp, setPopUp] = useState(true);
 
   useEffect(() => {
-    fetch(funFactsData)
+    fetch(FUN_FACTS_URL)
       .then((res) => res.json())
       .then((facts) => setFunFacts(facts));
   }, []);

@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { Bounce, ToastContainer, toast } from "react-toastify";
 import { usePseudo } from "../context/PseudoData";
+import { BAD_COUNTRIES_URL, COUNTRIES_URL } from "../lib/data";
 import type { Country, GoodCountryQuestion } from "../lib/definitions";
 import CountryCard from "./CountryCard";
 import "react-toastify/dist/ReactToastify.css";
@@ -26,12 +27,9 @@ export default function Game() {
   }, []);
 
   const fetchQuestions = () => {
-    const goodCountries = import.meta.env.VITE_API_URL_COUNTRIES;
-    const badCountries = import.meta.env.VITE_API_URL_BAD_COUNTRIES;
-
     Promise.all([
-      fetch(`${goodCountries}`).then((res) => res.json()),
-      fetch(`${badCountries}`).then((res) => res.json()),
+      fetch(COUNTRIES_URL).then((res) => res.json()),
+      fetch(BAD_COUNTRIES_URL).then((res) => res.json()),
     ])
 
       .then(([countriesData, badCountriesData]) => {

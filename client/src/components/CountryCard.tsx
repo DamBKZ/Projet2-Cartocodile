@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { COUNTRIES_URL } from "../lib/data";
 import type { GoodCountryQuestion } from "../lib/definitions";
 import type { CountryCardType } from "../lib/definitions";
 
@@ -11,7 +12,6 @@ export default function CountryCard({
   isOpenCard: boolean;
   currentQuestion: GoodCountryQuestion;
 }) {
-  const countriesData = import.meta.env.VITE_API_URL_COUNTRIES;
   const [countriesDetails, setCountriesDetails] =
     useState<CountryCardType | null>(null);
   const [isClosed, setIsClosed] = useState(false);
@@ -22,7 +22,7 @@ export default function CountryCard({
   };
 
   useEffect(() => {
-    fetch(`${countriesData}`)
+    fetch(COUNTRIES_URL)
       .then((res) => res.json())
       .then((data) =>
         setCountriesDetails(
